@@ -5,8 +5,9 @@ on its own orphan branch (`diag-fc-tests`) and is **not** part of the
 autotools build, `make check` or the spec file. See
 `diag-fc-test-suite-plan.md` for the full plan.
 
-Status: only the scaffolding (this README) exists so far. `run_all.sh` and
-`lib/` are added by later sub-tasks.
+Status: the build and sandbox harness exists (`lib/build.sh`,
+`lib/sandbox.sh`, `lib/smoke.sh`). `run_all.sh`, fixtures, comparator and
+cases are added by later sub-tasks.
 
 ## Run
 
@@ -29,6 +30,36 @@ DIAG_FC_SRC=/root/ppc64-diag ./run_all.sh [-u] [case...]
 `platform.h` to point inside the work directory, verifies the rewrite, builds
 once with plain `gcc`, and runs the binary against generated fixture trees.
 The repo sources are never modified. Everything is removed on exit.
+
+## Harness scripts (`lib/`)
+
+All are sourceable (functions only, no side effects on source).
+
+- `lib/build.sh`: `dfc_build_all [src]` creates `DFC_WORK`
+  (`mktemp -d /tmp/dfc.XXXXXX`), copies the six sources from
+  `$DIAG_FC_SRC` (default `/root/ppc64-diag`, working-tree files, never
+  `git show`), rewrites `"/sys`, `"/proc`, `"/etc` string literals in the
+  copies of `diag_fc.c` and `platform.h` with `sed`, verifies the rewrite
+  and compiles `$DFC_WORK/diag_fc`. The verification fails the build
+  (non-zero exit, message on stderr) if a `"/sys`, `"/proc`, `"/etc` or
+  `"/dev` literal is left in `diag_fc.c`, `platform.c` or `platform.h`
+  (the only allowed exception is the `"/tmp/diag_fc_%s.json"` output
+  path), if a changed line lacks the work-dir prefix, if the files were not
+  rewritten at all, or if any other copied file differs from its original.
+  Warnings from `gcc` also fail the build unless `DFC_ALLOW_WARNINGS=1`.
+  Run directly (`lib/build.sh [--keep]`) it builds once and cleans up.
+- `lib/sandbox.sh`: `sandbox_install_cleanup_trap` (removes `DFC_WORK` on
+  exit, failure, INT, TERM, HUP), `sandbox_reset` (wipe and recreate
+  `sys/ proc/ etc/` and a `pSeries` `proc/cpuinfo`),
+  `sandbox_write_cpuinfo [content]`, `sandbox_write_config content`,
+  `run_diag_fc ARGS...` (sets `DFC_OUT`, `DFC_ERR` files and `DFC_RC`;
+  honours optional `$VALGRIND`). Every function refuses to act unless
+  `DFC_WORK` matches `/tmp/dfc.*`.
+- `lib/smoke.sh`: temporary end-to-end check of the two scripts above
+  (platform gate, empty fake `/sys`, negative control against the real host
+  `/sys`, gate-fails control, cleanup on normal exit, failure and SIGTERM).
+  Run: `DIAG_FC_SRC=/root/ppc64-diag lib/smoke.sh`. The only host access is
+  read-only (`ls`/`cat` under `/sys/bus/pci/devices` to pick a real address).
 
 ## Prerequisites (verified on this LPAR)
 
