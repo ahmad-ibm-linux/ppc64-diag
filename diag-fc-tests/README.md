@@ -6,7 +6,8 @@ autotools build, `make check` or the spec file. See
 `diag-fc-test-suite-plan.md` for the full plan.
 
 Status: the build and sandbox harness exists (`lib/build.sh`,
-`lib/sandbox.sh`, `lib/smoke.sh`). `run_all.sh`, fixtures, comparator and
+`lib/sandbox.sh`, `lib/smoke.sh`), and so does the fixture builder
+(`lib/fixture.sh`, `lib/fixture_selftest.sh`). `run_all.sh`, comparator and
 cases are added by later sub-tasks.
 
 ## Run
@@ -55,6 +56,32 @@ All are sourceable (functions only, no side effects on source).
   `run_diag_fc ARGS...` (sets `DFC_OUT`, `DFC_ERR` files and `DFC_RC`;
   honours optional `$VALGRIND`). Every function refuses to act unless
   `DFC_WORK` matches `/tmp/dfc.*`.
+- `lib/fixture.sh`: fake sysfs / device-tree / VPD fixtures under
+  `$DFC_WORK/sys` (no side effects on source; uses the `sandbox.sh` guard).
+  Every symlink is relative; `fx_check_symlinks` enforces that and that no
+  link resolves outside `$DFC_WORK`.
+  - `fx_build_baseline`: healthy two-function adapter `0155:90:00.{0,1}`.
+    Function .0 is `host1` (trigger), .1 is `host2`. Rports `rport-1:0-0`,
+    `rport-1:0-1`, `rport-2:0-0`. `dm-0`/`dm-1` over `sdb`/`sdc` under .0.
+    Driver `lpfc` 14.4.0.5, devspec `/pci@800000020000155/pci@0/fibre-channel@0`
+    (`ibm,loc-code` only for .0), and valid VPD on both functions.
+  - `fx_rm PATH...`, `fx_set_attr PATH VALUE`, `fx_set_attr_raw PATH FMT`
+    (printf `%b`, no newline added).
+  - `fx_add_pci_func BDF [CLASS] [DEVSPEC]`, `fx_add_fc_host N BDF`,
+    `fx_add_rport H B I [port_id=..|port_name=..|port_state=..|roles=..]`,
+    `fx_add_dm N SLAVE BDF`.
+  - VPD: `fx_vpd_default BDF` (writes a valid blob), `fx_vpd_write PATH
+    STREAM`, and stream builders `fx_vpd_id STR`, `fx_vpd_r CONTENT [LEN]`,
+    `fx_vpd_kw KW VALUE [LEN]`, `fx_vpd_end`, `fx_vpd_section TAG CONTENT
+    [LEN]`. Each builder prints a printf `%b` escape stream, so streams
+    concatenate with `$(...)`. The optional `LEN` overrides the declared
+    length to inject lies.
+  - `fx_check_symlinks`: guard; prints OK or fails on absolute or escaping
+    links.
+- `lib/fixture_selftest.sh`: proves the fixture and mutators (baseline JSON
+  values, each mutator's effect, VPD edge cases, guard negative tests,
+  refusals). Run: `DIAG_FC_SRC=/root/ppc64-diag lib/fixture_selftest.sh`.
+  Temporary asserts; later sub-tasks may fold it into cases.
 - `lib/smoke.sh`: temporary end-to-end check of the two scripts above
   (platform gate, empty fake `/sys`, negative control against the real host
   `/sys`, gate-fails control, cleanup on normal exit, failure and SIGTERM).
