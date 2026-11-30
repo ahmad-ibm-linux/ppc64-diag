@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "trigger": {
+    "type": "EEH_PERMANENT_FAILURE",
+    "source": "test",
+    "pci_function": "0155:90:00.0",
+    "reason": "missing pci func",
+    "reference": "",
+    "timestamp": "2026-01-01T00:00:00Z"
+  },
+  "machine": {
+    "hostname": "<MASKED>",
+    "os": "<MASKED>",
+    "kernel_release": "<MASKED>",
+    "kernel_build": "<MASKED>",
+    "architecture": "<MASKED>"
+  },
+  "adapter": {
+    "symbolic_name": "unknown",
+    "model": "unknown",
+    "pci_vendor_id": "unknown",
+    "pci_device_id": "unknown",
+    "pci_subsystem_vendor": "unknown",
+    "pci_subsystem_device": "unknown",
+    "driver": "unknown",
+    "driver_version": "unknown",
+    "location_code": "unknown",
+    "location_status": "unavailable",
+    "vpd_status": "unavailable",
+    "vpd": {
+      "part_number": "",
+      "fru_part_number": "",
+      "serial_number": "",
+      "ccin": "",
+      "feature_code": "",
+      "firmware_level": "",
+      "ec_level": ""
+    }
+  },
+  "ports": [
+    {
+      "pci_function": "0155:90:00.0",
+      "fc_host": "unknown",
+      "pci_function_present": false,
+      "fc_host_present": false,
+      "wwpn": "unknown",
+      "wwnn": "unknown",
+      "port_state": "unknown",
+      "port_type": "unknown",
+      "port_id": "unknown",
+      "speed": "unknown",
+      "supported_speeds": "unknown",
+      "fabric_name": "unknown",
+      "statistics": {
+        "error_frames": "unknown",
+        "dumped_frames": "unknown"
+      }
+    },
+    {
+      "pci_function": "0155:90:00.1",
+      "fc_host": "host2",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000002",
+      "wwnn": "0x20000090fa000002",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010200",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    }
+  ],
+  "remote_ports": [
+    {
+      "port_id": "0x020f00",
+      "port_name": "0x500a0990a0000003",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    }
+  ],
+  "mpath_devices": [],
+  "collection": {
+    "timestamp": "<MASKED>"
+  }
+}

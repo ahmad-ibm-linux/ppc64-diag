@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "trigger": {
+    "type": "EEH_PERMANENT_FAILURE",
+    "source": "test",
+    "pci_function": "0155:90:00.0",
+    "reason": "vpd unknown tag",
+    "reference": "",
+    "timestamp": "2026-01-01T00:00:00Z"
+  },
+  "machine": {
+    "hostname": "<MASKED>",
+    "os": "<MASKED>",
+    "kernel_release": "<MASKED>",
+    "kernel_build": "<MASKED>",
+    "architecture": "<MASKED>"
+  },
+  "adapter": {
+    "symbolic_name": "Emulex LPe38102-P FV14.2.624.10 DV14.4.0.5",
+    "model": "unknown",
+    "pci_vendor_id": "0x10df",
+    "pci_device_id": "0xf100",
+    "pci_subsystem_vendor": "0x10df",
+    "pci_subsystem_device": "0xfc00",
+    "driver": "lpfc",
+    "driver_version": "14.4.0.5",
+    "location_code": "U78DA.ND0.WZS0001-P1-C5-T1",
+    "location_status": "collected",
+    "vpd_status": "parse_error",
+    "vpd": {
+      "part_number": "03HD016",
+      "fru_part_number": "",
+      "serial_number": "",
+      "ccin": "",
+      "feature_code": "",
+      "firmware_level": "",
+      "ec_level": ""
+    }
+  },
+  "ports": [
+    {
+      "pci_function": "0155:90:00.0",
+      "fc_host": "host1",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000001",
+      "wwnn": "0x20000090fa000001",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010100",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    },
+    {
+      "pci_function": "0155:90:00.1",
+      "fc_host": "host2",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000002",
+      "wwnn": "0x20000090fa000002",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010200",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    }
+  ],
+  "remote_ports": [
+    {
+      "port_id": "0x010f00",
+      "port_name": "0x500a0990a0000001",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010f01",
+      "port_name": "0x500a0990a0000002",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x020f00",
+      "port_name": "0x500a0990a0000003",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    }
+  ],
+  "mpath_devices": [
+    {
+      "dm_name": "dm-0",
+      "dev_name": "sdb"
+    },
+    {
+      "dm_name": "dm-1",
+      "dev_name": "sdc"
+    }
+  ],
+  "collection": {
+    "timestamp": "<MASKED>"
+  }
+}

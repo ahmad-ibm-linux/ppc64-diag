@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "trigger": {
+    "type": "EEH_PERMANENT_FAILURE",
+    "source": "test",
+    "pci_function": "0155:90:00.0",
+    "reason": "max mpath devs",
+    "reference": "",
+    "timestamp": "2026-01-01T00:00:00Z"
+  },
+  "machine": {
+    "hostname": "<MASKED>",
+    "os": "<MASKED>",
+    "kernel_release": "<MASKED>",
+    "kernel_build": "<MASKED>",
+    "architecture": "<MASKED>"
+  },
+  "adapter": {
+    "symbolic_name": "Emulex LPe38102-P FV14.2.624.10 DV14.4.0.5",
+    "model": "unknown",
+    "pci_vendor_id": "0x10df",
+    "pci_device_id": "0xf100",
+    "pci_subsystem_vendor": "0x10df",
+    "pci_subsystem_device": "0xfc00",
+    "driver": "lpfc",
+    "driver_version": "14.4.0.5",
+    "location_code": "U78DA.ND0.WZS0001-P1-C5-T1",
+    "location_status": "collected",
+    "vpd_status": "collected",
+    "vpd": {
+      "part_number": "03HD016",
+      "fru_part_number": "00ML123",
+      "serial_number": "Y050HY1CR00A",
+      "ccin": "2CFD",
+      "feature_code": "EN1N",
+      "firmware_level": "FP15162532",
+      "ec_level": "P45971"
+    }
+  },
+  "ports": [
+    {
+      "pci_function": "0155:90:00.0",
+      "fc_host": "host1",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000001",
+      "wwnn": "0x20000090fa000001",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010100",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    },
+    {
+      "pci_function": "0155:90:00.1",
+      "fc_host": "host2",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000002",
+      "wwnn": "0x20000090fa000002",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010200",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    }
+  ],
+  "remote_ports": [
+    {
+      "port_id": "0x010f00",
+      "port_name": "0x500a0990a0000001",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010f01",
+      "port_name": "0x500a0990a0000002",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x020f00",
+      "port_name": "0x500a0990a0000003",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    }
+  ],
+  "mpath_devices": [
+    {
+      "dm_name": "dm-0",
+      "dev_name": "sdb"
+    },
+    {
+      "dm_name": "dm-1",
+      "dev_name": "sdc"
+    },
+    {
+      "dm_name": "dm-10",
+      "dev_name": "sda"
+    },
+    {
+      "dm_name": "dm-11",
+      "dev_name": "sdb"
+    },
+    {
+      "dm_name": "dm-12",
+      "dev_name": "sdc"
+    },
+    {
+      "dm_name": "dm-13",
+      "dev_name": "sdd"
+    },
+    {
+      "dm_name": "dm-14",
+      "dev_name": "sde"
+    },
+    {
+      "dm_name": "dm-15",
+      "dev_name": "sdf"
+    },
+    {
+      "dm_name": "dm-2",
+      "dev_name": "sd2"
+    },
+    {
+      "dm_name": "dm-3",
+      "dev_name": "sd3"
+    },
+    {
+      "dm_name": "dm-4",
+      "dev_name": "sd4"
+    },
+    {
+      "dm_name": "dm-5",
+      "dev_name": "sd5"
+    },
+    {
+      "dm_name": "dm-6",
+      "dev_name": "sd6"
+    },
+    {
+      "dm_name": "dm-7",
+      "dev_name": "sd7"
+    },
+    {
+      "dm_name": "dm-8",
+      "dev_name": "sd8"
+    },
+    {
+      "dm_name": "dm-9",
+      "dev_name": "sd9"
+    }
+  ],
+  "collection": {
+    "timestamp": "<MASKED>"
+  }
+}

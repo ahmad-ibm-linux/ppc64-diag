@@ -1,0 +1,4 @@
+diag_fc: <WORK>/etc/ppc64-diag/diag_fc.config line 2: parse error: INVALID LINE WITH NO EQUALS
+
+diag_fc: <WORK>/etc/ppc64-diag/diag_fc.config line 4: parse error: ANOTHER_BAD_LINE
+

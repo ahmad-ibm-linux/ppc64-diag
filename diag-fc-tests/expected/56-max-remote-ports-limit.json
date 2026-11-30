@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "trigger": {
+    "type": "EEH_PERMANENT_FAILURE",
+    "source": "test",
+    "pci_function": "0155:90:00.0",
+    "reason": "max remote ports",
+    "reference": "",
+    "timestamp": "2026-01-01T00:00:00Z"
+  },
+  "machine": {
+    "hostname": "<MASKED>",
+    "os": "<MASKED>",
+    "kernel_release": "<MASKED>",
+    "kernel_build": "<MASKED>",
+    "architecture": "<MASKED>"
+  },
+  "adapter": {
+    "symbolic_name": "Emulex LPe38102-P FV14.2.624.10 DV14.4.0.5",
+    "model": "unknown",
+    "pci_vendor_id": "0x10df",
+    "pci_device_id": "0xf100",
+    "pci_subsystem_vendor": "0x10df",
+    "pci_subsystem_device": "0xfc00",
+    "driver": "lpfc",
+    "driver_version": "14.4.0.5",
+    "location_code": "U78DA.ND0.WZS0001-P1-C5-T1",
+    "location_status": "collected",
+    "vpd_status": "collected",
+    "vpd": {
+      "part_number": "03HD016",
+      "fru_part_number": "00ML123",
+      "serial_number": "Y050HY1CR00A",
+      "ccin": "2CFD",
+      "feature_code": "EN1N",
+      "firmware_level": "FP15162532",
+      "ec_level": "P45971"
+    }
+  },
+  "ports": [
+    {
+      "pci_function": "0155:90:00.0",
+      "fc_host": "host1",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000001",
+      "wwnn": "0x20000090fa000001",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010100",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    },
+    {
+      "pci_function": "0155:90:00.1",
+      "fc_host": "host2",
+      "pci_function_present": true,
+      "fc_host_present": true,
+      "wwpn": "0x10000090fa000002",
+      "wwnn": "0x20000090fa000002",
+      "port_state": "Online",
+      "port_type": "NPort (fabric via point-to-point)",
+      "port_id": "0x010200",
+      "speed": "16 Gbit",
+      "supported_speeds": "16 Gbit, 32 Gbit",
+      "fabric_name": "0x100000051e0f1234",
+      "statistics": {
+        "error_frames": "12",
+        "dumped_frames": "3"
+      }
+    }
+  ],
+  "remote_ports": [
+    {
+      "port_id": "0x010002",
+      "port_name": "0x500a099000000002",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010003",
+      "port_name": "0x500a099000000003",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010004",
+      "port_name": "0x500a099000000004",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010005",
+      "port_name": "0x500a099000000005",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010006",
+      "port_name": "0x500a099000000006",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010007",
+      "port_name": "0x500a099000000007",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010008",
+      "port_name": "0x500a099000000008",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010009",
+      "port_name": "0x500a099000000009",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01000a",
+      "port_name": "0x500a09900000000a",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01000b",
+      "port_name": "0x500a09900000000b",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01000c",
+      "port_name": "0x500a09900000000c",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01000d",
+      "port_name": "0x500a09900000000d",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01000e",
+      "port_name": "0x500a09900000000e",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01000f",
+      "port_name": "0x500a09900000000f",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010010",
+      "port_name": "0x500a099000000010",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010011",
+      "port_name": "0x500a099000000011",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010012",
+      "port_name": "0x500a099000000012",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010013",
+      "port_name": "0x500a099000000013",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010014",
+      "port_name": "0x500a099000000014",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010015",
+      "port_name": "0x500a099000000015",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010016",
+      "port_name": "0x500a099000000016",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010017",
+      "port_name": "0x500a099000000017",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010018",
+      "port_name": "0x500a099000000018",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010019",
+      "port_name": "0x500a099000000019",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01001a",
+      "port_name": "0x500a09900000001a",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01001b",
+      "port_name": "0x500a09900000001b",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01001c",
+      "port_name": "0x500a09900000001c",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01001d",
+      "port_name": "0x500a09900000001d",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x01001e",
+      "port_name": "0x500a09900000001e",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010f00",
+      "port_name": "0x500a0990a0000001",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x010f01",
+      "port_name": "0x500a0990a0000002",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    },
+    {
+      "port_id": "0x020f00",
+      "port_name": "0x500a0990a0000003",
+      "port_state": "Online",
+      "roles": "FCP Target"
+    }
+  ],
+  "mpath_devices": [
+    {
+      "dm_name": "dm-0",
+      "dev_name": "sdb"
+    },
+    {
+      "dm_name": "dm-1",
+      "dev_name": "sdc"
+    }
+  ],
+  "collection": {
+    "timestamp": "<MASKED>"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "trigger": {
+    "type": "EEH_PERMANENT_FAILURE",
+    "source": "test",
+    "pci_function": "0155:90:00",
+    "reason": "pci addr no dot",
+    "reference": "",
+    "timestamp": "2026-01-01T00:00:00Z"
+  },
+  "machine": {
+    "hostname": "<MASKED>",
+    "os": "<MASKED>",
+    "kernel_release": "<MASKED>",
+    "kernel_build": "<MASKED>",
+    "architecture": "<MASKED>"
+  },
+  "adapter": {
+    "symbolic_name": "unknown",
+    "model": "unknown",
+    "pci_vendor_id": "unknown",
+    "pci_device_id": "unknown",
+    "pci_subsystem_vendor": "unknown",
+    "pci_subsystem_device": "unknown",
+    "driver": "unknown",
+    "driver_version": "unknown",
+    "location_code": "unknown",
+    "location_status": "unavailable",
+    "vpd_status": "unavailable",
+    "vpd": {
+      "part_number": "",
+      "fru_part_number": "",
+      "serial_number": "",
+      "ccin": "",
+      "feature_code": "",
+      "firmware_level": "",
+      "ec_level": ""
+    }
+  },
+  "ports": [
+    {
+      "pci_function": "0155:90:00",
+      "fc_host": "unknown",
+      "pci_function_present": false,
+      "fc_host_present": false,
+      "wwpn": "unknown",
+      "wwnn": "unknown",
+      "port_state": "unknown",
+      "port_type": "unknown",
+      "port_id": "unknown",
+      "speed": "unknown",
+      "supported_speeds": "unknown",
+      "fabric_name": "unknown",
+      "statistics": {
+        "error_frames": "unknown",
+        "dumped_frames": "unknown"
+      }
+    }
+  ],
+  "remote_ports": [],
+  "mpath_devices": [
+    {
+      "dm_name": "dm-0",
+      "dev_name": "sdb"
+    },
+    {
+      "dm_name": "dm-1",
+      "dev_name": "sdc"
+    }
+  ],
+  "collection": {
+    "timestamp": "<MASKED>"
+  }
+}
