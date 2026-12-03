@@ -305,6 +305,7 @@ int elogdisplayentry(uint32_t eid, int display_all)
 			continue;
 		}
 
+		offset = ELOG_ID_OFFSET;
 		sz = read_elog(filelist[i]->d_name, &buffer, false);
 
 		if(sz < 0) {

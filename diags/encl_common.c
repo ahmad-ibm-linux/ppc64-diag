@@ -430,16 +430,19 @@ void
 add_callout(struct sl_callout **callouts, char priority, uint32_t type,
 	    char *proc_id, char *location, char *fru, char *sn, char *ccin)
 {
-	struct sl_callout *c;
+	struct sl_callout *c, *prev = NULL;
 
 	if (*callouts == NULL) {
 		*callouts = calloc(1, sizeof(struct sl_callout));
 		c = *callouts;
 	} else {
 		c = *callouts;
-		while (c->next != NULL)
+		while (c->next != NULL) {
+			prev = c;
 			c = c->next;
+		}
 		c->next = calloc(1, sizeof(struct sl_callout));
+		prev = c;
 		c = c->next;
 	}
 	if (c == NULL) {
@@ -484,6 +487,10 @@ err_out:
 	free(c->serial);
 	free(c->ccin);
 	free(c);
+	if (prev)
+		prev->next = NULL;
+	else
+		*callouts = NULL;
 
 	fprintf(stderr, "%s : %d - Failed to allocate memory.\n",
 			__func__, __LINE__);
@@ -584,17 +591,20 @@ servicelog_log_event(const char *refcode, int sev, const char *text,
 
 	rc = servicelog_open(&slog, 0);
 	if (rc != 0) {
-		fprintf(stderr, "%s", servicelog_error(slog));
+		if (slog)
+			fprintf(stderr, "%s", servicelog_error(slog));
 		servicelog_event_free(entry);
 		return 0;
 	}
 
 	rc = servicelog_event_log(slog, entry, &key);
+	if (rc != 0) {
+		fprintf(stderr, "%s", servicelog_error(slog));
+	}
 	servicelog_event_free(entry);
 	servicelog_close(slog);
 
 	if (rc != 0) {
-		fprintf(stderr, "%s", servicelog_error(slog));
 		return 0;
 	}
 

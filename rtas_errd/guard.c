@@ -70,7 +70,7 @@ run_drmgr(enum resource_dealloc_type resource_type, char *drc_name,
 			drmgr_args[5] = drc_name;
 		} else {
 			drmgr_args[4] = "-q";
-			snprintf(quant_str, 5, "%d", value);
+			snprintf(quant_str, sizeof(quant_str), "%u", value);
 			drmgr_args[5] = quant_str;
 		} /* end else */
 	}
@@ -79,7 +79,7 @@ run_drmgr(enum resource_dealloc_type resource_type, char *drc_name,
 		drmgr_args[4] = "-p";
 		drmgr_args[5] = "ent_capacity";
 		drmgr_args[6] = "-q";
-		snprintf(capacity, 5, "%d", value);
+		snprintf(capacity, sizeof(capacity), "%u", value);
 		drmgr_args[7] = capacity;
 	}
 	else if (resource_type == MEM_PAGE) {

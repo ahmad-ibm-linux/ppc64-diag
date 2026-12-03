@@ -578,8 +578,8 @@ _log_msg(struct event *event, const char *fmt, va_list ap)
 	if (rtas_errd_log_fd == -1) {
 		dbg("rtas_errd log file is not available");
 
-		vsprintf(buf, fmt, ap);
-		_dbg(buf);
+		vsnprintf(buf, sizeof(buf), fmt, ap);
+		_dbg("%s", buf);
 
 		return;
 	}
@@ -592,22 +592,35 @@ _log_msg(struct event *event, const char *fmt, va_list ap)
 		 * avoid lots of ugly date munging when comparing files.
 		 */
 		cal = time(NULL);
-		len = sprintf(buf, "%s ", ctime(&cal));
+		len = snprintf(buf, sizeof(buf), "%s ", ctime(&cal));
+		if (len < 0 || len >= sizeof(buf))
+			len = 0;
 	}
 #endif
 
 	/* Add the sequence number */
-	if (event)
-		len += sprintf(buf, "(Sequence #%d) ",
+	if (event) {
+		int n = snprintf(buf + len, sizeof(buf) - len, "(Sequence #%d) ",
 			       event->seq_num);
+		if (n > 0 && n < sizeof(buf) - len)
+			len += n;
+	}
 
 	/* Add the actual message */
-	len += vsprintf(buf + len, fmt, ap);
+	{
+		int n = vsnprintf(buf + len, sizeof(buf) - len, fmt, ap);
+		if (n > 0 && n < sizeof(buf) - len)
+			len += n;
+	}
 
 	/* Add ending punctuation */
-	len += sprintf(buf + len, ".");
+	{
+		int n = snprintf(buf + len, sizeof(buf) - len, ".");
+		if (n > 0 && n < sizeof(buf) - len)
+			len += n;
+	}
 
-	_dbg(buf);
+	_dbg("%s", buf);
 
 	/* reformat the new message */
 	len = reformat_msg(buf);

@@ -168,7 +168,7 @@ FILE *spopen(char *argv[], pid_t *ppid)
  */
 int spclose(FILE *stream, pid_t cpid)
 {
-	int	status;
+	int	status = 0;
 	pid_t	pid;
 
 	/*
@@ -187,11 +187,13 @@ int spclose(FILE *stream, pid_t cpid)
 	} while (pid == -1 && errno == EINTR);
 
 	/* Couldn't obtain child status */
-	if (status == -1)
-		errno = SIGCHLD;
+	if (pid == -1) {
+		errno = ECHILD;
+		return -1;
+	}
 
 	if (pid != cpid)
 		return -1;
 
-	return 0;
+	return status;
 }

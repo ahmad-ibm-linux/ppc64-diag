@@ -35,7 +35,7 @@ int parse_dh_scn(struct opal_dh_scn **r_dh,
 			free(dh);
 			return -EINVAL;
 		}
-		dh->shared.dump_hex = be32toh(dh->shared.dump_hex);
+		dh->shared.dump_hex = be32toh(dhbuf->shared.dump_hex);
 	} else { /* therefore it is in ascii */
 		if (check_buflen(buflen, sizeof(struct opal_dh_scn) + dh->length_dump_os,
 		    __func__) < 0) {

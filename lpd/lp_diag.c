@@ -907,14 +907,18 @@ static void
 UI_cleanup(MENU *my_menu, ITEM **my_items)
 {
 	int i;
+	int count = 0;
 
 	free(cur_state);
 	free(prev_state);
 
+	if (my_menu)
+		count = item_count(my_menu);
+
 	unpost_menu(my_menu);
 	free_menu(my_menu);
 
-	for (i = 0; i < item_count(my_menu); i++)
+	for (i = 0; i < count; i++)
 		free_item(my_items[i]);
 
 	free(my_items);

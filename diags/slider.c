@@ -130,6 +130,7 @@ static int slider_create_ps_callout(struct sl_callout **callouts,
 	strzcpy(serial_number, ps_vpd[i]->serial_number, SERIAL_NUMBER_LEN);
 	add_callout(callouts, 'M', 0, NULL,
 		    location, fru_number, serial_number, NULL);
+	free(buffer);
 
 	return 0;
 }

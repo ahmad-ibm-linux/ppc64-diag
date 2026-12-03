@@ -65,7 +65,7 @@ print_raw_data(FILE *ostream, char *data, int data_len)
 		for (i = 0; i < 4; i++) {
 			for (j = 0; j < 4; j++) {
 				if (h < end)
-					len += fprintf(ostream, "%02x", *h++);
+					len += fprintf(ostream, "%02x", (unsigned char)*h++);
 				else
 					len += fprintf(ostream, "  ");
 			}

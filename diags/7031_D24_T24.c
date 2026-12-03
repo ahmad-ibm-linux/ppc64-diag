@@ -400,12 +400,12 @@ diag_7031_D24_T24(int fd, struct dev_vpd *vpd)
 	printf("  Overall Status:    ");
 	if (dp.health_status == 0)
 		printf("ok");
-	if (dp.health_status & 0x02)
+	else if ((dp.health_status & 0x06) == 0x06)
+		printf("CRITICAL_FAULT | NON_CRITICAL_FAULT");
+	else if (dp.health_status & 0x02)
 		printf("CRITICAL_FAULT");
 	else if (dp.health_status & 0x04)
 		printf("NON_CRITICAL_FAULT");
-	else if (dp.health_status & 0x06)
-		printf("CRITICAL_FAULT | NON_CRITICAL_FAULT");
 
 	printf("\n\n  Drive Status\n");
 

@@ -324,10 +324,11 @@ parse_epow(struct event *event)
 		break;
 
 	    case RTAS_EPOW_ACTION_MAIN_ENCLOSURE:
-		event_type = "main enclosure";
-		/* fall through */
+	 event_type = "main enclosure";
+	 goto handle_power_off;
 	    case RTAS_EPOW_ACTION_POWER_OFF:
-		event_type = "power off";
+	 event_type = "power off";
+handle_power_off:
 		if (state != RTAS_EPOW_ACTION_MAIN_ENCLOSURE &&
 		    state != RTAS_EPOW_ACTION_POWER_OFF) {
 			log_epow(event, "EPOW event: %s requested, but the "

@@ -186,6 +186,9 @@ find_rtas_end(char *textstart, char *textend)
 int
 get_rtas_no(char *ptr)
 {
+	if (!ptr)
+		return 0;
+
 	/* move back until we hit a colon */
 	while (*ptr != ':')
 		ptr--;
@@ -325,6 +328,8 @@ update_rtas_msgs(void)
 		rtas_msgs_start =
 			find_rtas_start(rtas_msgs_start + strlen(RTAS_START),
 					msgs_mmap_end);
+		if (rtas_msgs_start == NULL)
+			goto cleanup;
 		cur_rtas_no = get_rtas_no(rtas_msgs_start);
 	}
 

@@ -107,7 +107,7 @@ parse_rtas_workarea(struct loc_code *loc, const char *buf)
 		curr->length = be32toh(*(uint32_t *)buf);
 		buf += sizeof(uint32_t);
 		/* Corrupted work area */
-		if (curr->length > LOCATION_LENGTH) {
+		if (curr->length >= LOCATION_LENGTH) {
 			free_indicator_list(loc);
 			return NULL;
 		}
@@ -248,7 +248,7 @@ get_rtas_indices(int indicator, struct loc_code **loc)
 
 	} while ((rc == 1) || (rc == -4));
 
-	*loc = list;
+	*loc = (rc == 0) ? list : NULL;
 	return rc;
 }
 

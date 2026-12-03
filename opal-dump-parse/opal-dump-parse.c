@@ -260,7 +260,12 @@ static int get_mdst_table_offset(char *data, int hwdata_start,
 
 	/* Look for SYSDATA section */
 	while (strncmp(&data[sec_start], DATA_SECTION, DATA_SECTION_LENGTH)) {
-		sec_start += be32toh(hdr->dumpsize);
+		uint32_t dsz = be32toh(hdr->dumpsize);
+		if (dsz == 0) {
+			fprintf(stderr, "Invalid section size while searching for %s\n", DATA_SECTION);
+			return E_OPAL_TABLE;
+		}
+		sec_start += dsz;
 		hdr = (dump_node_header *) (data + sec_start);
 	}
 
@@ -462,7 +467,7 @@ int main(int argc, char *argv[])
 {
 	int opt = 0;
 
-	while ((opt = getopt(argc, argv, "hl:s:o:")) != -1) {
+	while ((opt = getopt(argc, argv, "hls:o:")) != -1) {
 		switch (opt) {
 		case 'l':
 			opt_mdst = 1;

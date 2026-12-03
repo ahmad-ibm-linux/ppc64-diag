@@ -122,23 +122,22 @@ static bool is_regular_file(const struct dirent *d)
 /* Your job to free the return value */
 static char *find_opal_errd_dir(void)
 {
-	struct stat sb;
 	ssize_t r;
 	char *errd_path;
 	char *path_end;
-	if (lstat("/proc/self/exe", &sb) == -1)
-		return NULL;
 
-	errd_path = malloc(sb.st_size + 1);
+	errd_path = malloc(PATH_MAX);
 	if (!errd_path)
 		return NULL;
 
-	r = readlink ("/proc/self/exe", errd_path, sb.st_size);
-	if (r <= 0 || r > sb.st_size)
+	r = readlink("/proc/self/exe", errd_path, PATH_MAX - 1);
+	if (r <= 0 || r >= PATH_MAX - 1)
 		goto out;
 
+	errd_path[r] = '\0';
+
 	/* Just interested in the path, trim fname  */
-	path_end = strrchr (errd_path, '/');
+	path_end = strrchr(errd_path, '/');
 	if (path_end == NULL)
 		goto out;
 
@@ -856,7 +855,7 @@ static void help(const char* argv0)
 	fprintf(stderr, "-n max  - maximum number of elogs to keep (default %d)\n",
 			DEFAULT_MAX_ELOGS);
 	fprintf(stderr, "-c max  - maximum number of serviceable elogs to keep (default %d)\n",
-			(int) 0.2 * DEFAULT_MAX_ELOGS);
+			(int)(0.2 * DEFAULT_MAX_ELOGS));
 	fprintf(stderr, "-a days - maximum age in days of elogs to keep. This option is deprecated\n");
 	fprintf(stderr, "-h      - help (this message)\n");
 }

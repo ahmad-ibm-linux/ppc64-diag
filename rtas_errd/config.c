@@ -323,8 +323,8 @@ config_restart_policy(char *start, char *end, int *line_no, int update_param)
 				       &d_cfg.restart_policy, line_no);
 	if (cur == NULL) {
 		d_cfg.log_msg("Parsing error for configuration file "
-			      "entry \"AutoRestartPolicy\", " "line %d", 
-			      line_no);
+			      "entry \"AutoRestartPolicy\", " "line %d",
+			      *line_no);
 		return cur;
 	}
 

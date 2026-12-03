@@ -111,7 +111,7 @@ static int get_page_34_data(int device_fd)
 {
 	uint8_t *buff;
 	int rc, i, buff_len;
-	char first_4_bytes[4] = { 0 };
+	uint8_t first_4_bytes[4] = { 0 };
 
 	/* Read first four byte to know actual length of smart data page */
 	rc = do_ses_cmd(device_fd, LOG_SENSE, SMART_DATA_PAGE, 0x01,
@@ -121,7 +121,7 @@ static int get_page_34_data(int device_fd)
 		return rc;
 
 	/* Second (MSB) and third byte contains data length field */
-	buff_len = (first_4_bytes[2] << 8) + first_4_bytes[3] + 4;
+	buff_len = ((int)first_4_bytes[2] << 8) + (int)first_4_bytes[3] + 4;
 	buff = (uint8_t *)calloc(1, buff_len);
 	if (!buff)
 		return -1;
@@ -214,11 +214,16 @@ static inline void close_output_xml_file(void)
 static inline int get_current_time(struct tm *tmptr)
 {
 	time_t t = time(NULL);
+	struct tm *res;
 
-	*tmptr = *gmtime(&t);
-	if (tmptr == NULL)
+	if (!tmptr)
 		return -1;
 
+	res = gmtime(&t);
+	if (!res)
+		return -1;
+
+	*tmptr = *res;
 	return 0;
 }
 

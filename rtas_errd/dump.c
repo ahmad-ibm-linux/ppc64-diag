@@ -381,7 +381,8 @@ check_platform_dump(struct event *event)
 
 	/* Update the raw and parsed events with the dump path and length */
 	update_os_id_scn(event->rtas_event, filename);
-	memcpy(dump_scn->os_id, filename, DUMP_MAX_FNAME_LEN);
+	strncpy(dump_scn->os_id, filename, DUMP_MAX_FNAME_LEN - 1);
+	dump_scn->os_id[DUMP_MAX_FNAME_LEN - 1] = '\0';
 	bytes = strlen(filename);
 	if ((bytes % 4) > 0)
 		bytes += (4 - (bytes % 4));

@@ -29,7 +29,7 @@ int parse_opal_event_log(char *buf, int buflen, struct opal_event_log_scn **r_lo
 
 	int rc = -1;
 	struct opal_v6_hdr hdr;
-	struct opal_priv_hdr_scn *ph;
+	struct opal_priv_hdr_scn *ph = NULL;
 	int header_pos;
 	struct header_id *hdr_data;
 	char *start = buf;
@@ -44,6 +44,10 @@ int parse_opal_event_log(char *buf, int buflen, struct opal_event_log_scn **r_lo
 	if (is_esel_header(buf)) {
 		print_esel_header(buf);
 		buf += sizeof(struct esel_header);
+		if (buflen >= sizeof(struct esel_header))
+			buflen -= sizeof(struct esel_header);
+		else
+			buflen = 0;
 	}
 
 	while (buflen) {
@@ -70,6 +74,12 @@ int parse_opal_event_log(char *buf, int buflen, struct opal_event_log_scn **r_lo
 							*(buf+i) : '.');
 				}
 
+				if (hdr.length > buflen) {
+					buflen = 0;
+				} else {
+					buf += hdr.length;
+					buflen -= hdr.length;
+				}
 				continue;
 		}
 
@@ -202,9 +212,14 @@ int parse_opal_event_log(char *buf, int buflen, struct opal_event_log_scn **r_lo
 			}
 		}
 
-		buf += hdr.length;
+		if (hdr.length > buflen) {
+			buflen = 0;
+		} else {
+			buf += hdr.length;
+			buflen -= hdr.length;
+		}
 
-		if (nrsections == ph->scn_count)
+		if (ph && nrsections == ph->scn_count)
 			break;
 	}
 	if(log) {
