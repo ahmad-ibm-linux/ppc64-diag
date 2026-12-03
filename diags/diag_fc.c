@@ -302,6 +302,32 @@ static int fc_host_for_pci(const char *pci_addr, char *host_name,
 }
 
 /*
+ * any_fc_host_present - Return true if /sys/class/fc_host has any entry.
+ *
+ * False means the system currently has no FC adapter bound to a driver
+ * (or the directory does not exist at all).
+ */
+static bool any_fc_host_present(void)
+{
+	DIR *dir;
+	struct dirent *de;
+	bool found = false;
+
+	dir = opendir(FC_SYS_PATH);
+	if (!dir)
+		return false;
+
+	while ((de = readdir(dir)) != NULL) {
+		if (strcmp(de->d_name, ".") && strcmp(de->d_name, "..")) {
+			found = true;
+			break;
+		}
+	}
+	closedir(dir);
+	return found;
+}
+
+/*
  * is_fc_pci_function - Return true if a PCI sysfs entry is an FC controller.
  *
  * Checks PCI class 0x0c04xx (Fibre Channel) first via the class sysfs file.
@@ -1139,6 +1165,12 @@ int collect_fc_incident(const char *pci_addr,
 			"adapter may be gone; collecting partial data\n",
 			pci_addr);
 
+	/* Warn if the system has no FC devices at all — collection continues */
+	if (!any_fc_host_present())
+		fprintf(stderr,
+			"diag_fc: warn: no FC adapters found on this system "
+			"(%s is empty or missing)\n", FC_SYS_PATH);
+
 	/* Machine context */
 	collect_machine_context(inc);
 
@@ -1407,7 +1439,7 @@ static void print_usage(const char *cmd)
 		"  -s <source>      Trigger source (default: manual)\n"
 		"  -r <reason>      Human-readable failure reason\n"
 		"  -T <timestamp>   Trigger time in ISO 8601 format\n"
-		"  -o <path>        Output JSON file; - for stdout (default)\n"
+		"  -o <path>        Output JSON file (default: /tmp/diag_fc_<pci_addr>.json); - for stdout\n"
 		"  -h               Print this help\n"
 		"\n"
 		"Exit codes:\n"
@@ -1426,7 +1458,8 @@ int main(int argc, char *argv[])
 	const char *source       = "manual";
 	const char *reason       = "";
 	const char *trig_ts      = NULL;
-	const char *outfile      = "-";
+	const char *outfile      = NULL;
+	char default_outfile[PATH_MAX];
 	struct fc_incident inc;
 	struct fc_config cfg;
 
@@ -1475,10 +1508,19 @@ int main(int argc, char *argv[])
 		return 2;
 	}
 
+	if (!outfile) {
+		snprintf(default_outfile, sizeof(default_outfile),
+			 "/tmp/diag_fc_%s.json", pci_addr);
+		outfile = default_outfile;
+	}
+
 	if (write_fc_report(&inc, outfile, &cfg) != 0) {
 		fprintf(stderr, "diag_fc: report writing failed\n");
 		return 3;
 	}
+
+	if (strcmp(outfile, "-") != 0)
+		fprintf(stdout, "Report written to %s\n", outfile);
 
 	return 0;
 }

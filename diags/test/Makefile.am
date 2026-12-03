@@ -27,7 +27,14 @@ check_PROGRAMS += diags/test/bh_structs \
 		  diags/test/hr_mk_hot_power \
 		  diags/test/slider_mk_hot_power \
 		  diags/test/encl_dump_pg2 \
-		  diags/test/encl_vpd
+		  diags/test/encl_vpd \
+		  diags/test/test_diag_fc
+
+diags_test_test_diag_fc_SOURCES = diags/test/test_diag_fc.c \
+		    diags/diag_fc.c \
+		    common/platform.c \
+		    common/utils.c
+diags_test_test_diag_fc_CFLAGS = $(AM_CFLAGS) -DDIAG_FC_NO_MAIN -Wno-stringop-truncation
 
 diags_test_bh_structs_SOURCES = diags/test/bh_structs.c \
 				diags/encl_common.h \
